@@ -122,9 +122,9 @@ type TrackAProduct = {
   alerts_paused?: boolean;
   interval_minutes?: number;
   status?: string;
+  pause_reason?: string;
   last_error?: string;
   found_on?: string[];
-  checking?: boolean;
   [key: string]: unknown;
 };
 
@@ -172,9 +172,9 @@ Example response from the API reference, abridged.
   "alerts_paused": false,
   "interval_minutes": 1440,
   "status": "active",
+  "pause_reason": null,
   "last_error": null,
-  "found_on": [],
-  "checking": false
+  "found_on": []
 }
 ```
 
@@ -204,9 +204,9 @@ Example response from the API reference, abridged.
 | `alerts_paused` | boolean | true when the product has an alert set (alert_on_drop or target_price) but no email goes: past the free plan's 5 products with an alert. A plan or a credit pack |
 | `interval_minutes` | integer | Minutes between two checks |
 | `status` | string | Paused products aren't checked |
+| `pause_reason` | string | Who paused it: user (you, resumed with paused: false) or team (our team: only we resume it, write to us; paused: false answers paused_by_team). null while activ |
 | `last_error` | string | Why the last check didn't go through, if it didn't |
 | `found_on` | string[] | Always empty: there is no other marketplace to find it on |
-| `checking` | boolean | A check is due or running; poll until it's false |
 
 ## List Tracked Products
 
@@ -276,9 +276,9 @@ type ListTrackedProducts = {
     alerts_paused?: boolean;
     interval_minutes?: number;
     status?: string;
+    pause_reason?: string;
     last_error?: string;
     found_on?: string[];
-    checking?: boolean;
     [key: string]: unknown;
   }[];
   total?: number;
@@ -329,9 +329,9 @@ Example response from the API reference, abridged.
       "alerts_paused": false,
       "interval_minutes": 1440,
       "status": "active",
+      "pause_reason": null,
       "last_error": null,
-      "found_on": [],
-      "checking": false
+      "found_on": []
     }
   ],
   "total": 1,
@@ -366,8 +366,8 @@ Example response from the API reference, abridged.
 | `products[].alerts_paused` | boolean | true when the product has an alert set (alert_on_drop or target_price) but no email goes: past the free plan's 5 products with an alert. A plan or a credit pack |
 | `products[].interval_minutes` | integer | Minutes between two checks |
 | `products[].status` | string | Paused products aren't checked |
+| `products[].pause_reason` | string | Who paused it: user (you, resumed with paused: false) or team (our team: only we resume it, write to us; paused: false answers paused_by_team). null while activ |
 | `products[].last_error` | string | Why the last check didn't go through, if it didn't |
-| `products[].found_on` | string[] | Always empty: there is no other marketplace to find it on |
 
 ## Get a Tracked Product
 
@@ -432,9 +432,9 @@ type GetATrackedProduct = {
   alerts_paused?: boolean;
   interval_minutes?: number;
   status?: string;
+  pause_reason?: string;
   last_error?: string;
   found_on?: string[];
-  checking?: boolean;
   [key: string]: unknown;
 };
 
@@ -479,9 +479,9 @@ Example response from the API reference, abridged.
   "alerts_paused": false,
   "interval_minutes": 1440,
   "status": "active",
+  "pause_reason": null,
   "last_error": null,
-  "found_on": [],
-  "checking": false
+  "found_on": []
 }
 ```
 
@@ -511,9 +511,9 @@ Example response from the API reference, abridged.
 | `alerts_paused` | boolean | true when the product has an alert set (alert_on_drop or target_price) but no email goes: past the free plan's 5 products with an alert. A plan or a credit pack |
 | `interval_minutes` | integer | Minutes between two checks |
 | `status` | string | Paused products aren't checked |
+| `pause_reason` | string | Who paused it: user (you, resumed with paused: false) or team (our team: only we resume it, write to us; paused: false answers paused_by_team). null while activ |
 | `last_error` | string | Why the last check didn't go through, if it didn't |
 | `found_on` | string[] | Always empty: there is no other marketplace to find it on |
-| `checking` | boolean | A check is due or running; poll until it's false |
 
 ## Change Alerts and Checks
 
@@ -529,7 +529,7 @@ Target price, drop alerts, check interval, or pause. Send only what changes. On 
 | `target_price` | body | number | — | Email the owner when the price goes at or below this amount (on the free plan, for the first 5 products with an alert). null removes it. |
 | `interval_minutes` | body | integer (`5`, `30`, `60`, `360`, `720`, `1440`) | — | Minutes between two checks (1440 = daily). Checks faster than daily need a plan or a credit pack: every 60 minutes with a pack or Starter, 30 with Pro, 5 with Business. |
 | `alert_on_drop` | body | boolean | — | Email when the price drops or the product is back in stock (on the free plan, for the first 5 products with an alert) |
-| `paused` | body | boolean | — | Stop checking (and charging) for now; false resumes |
+| `paused` | body | boolean | — | Stop checking (and charging) for now; false resumes, unless our team paused it (paused_by_team) |
 
 ### Python example
 
@@ -579,9 +579,9 @@ type ChangeAlertsAndChecks = {
   alerts_paused?: boolean;
   interval_minutes?: number;
   status?: string;
+  pause_reason?: string;
   last_error?: string;
   found_on?: string[];
-  checking?: boolean;
   [key: string]: unknown;
 };
 
@@ -629,9 +629,9 @@ Example response from the API reference, abridged.
   "alerts_paused": false,
   "interval_minutes": 1440,
   "status": "active",
+  "pause_reason": null,
   "last_error": null,
-  "found_on": [],
-  "checking": false
+  "found_on": []
 }
 ```
 
@@ -661,9 +661,9 @@ Example response from the API reference, abridged.
 | `alerts_paused` | boolean | true when the product has an alert set (alert_on_drop or target_price) but no email goes: past the free plan's 5 products with an alert. A plan or a credit pack |
 | `interval_minutes` | integer | Minutes between two checks |
 | `status` | string | Paused products aren't checked |
+| `pause_reason` | string | Who paused it: user (you, resumed with paused: false) or team (our team: only we resume it, write to us; paused: false answers paused_by_team). null while activ |
 | `last_error` | string | Why the last check didn't go through, if it didn't |
 | `found_on` | string[] | Always empty: there is no other marketplace to find it on |
-| `checking` | boolean | A check is due or running; poll until it's false |
 
 ## Check the Price Now
 
@@ -728,9 +728,9 @@ type CheckThePriceNow = {
   alerts_paused?: boolean;
   interval_minutes?: number;
   status?: string;
+  pause_reason?: string;
   last_error?: string;
   found_on?: string[];
-  checking?: boolean;
   [key: string]: unknown;
 };
 
@@ -775,9 +775,9 @@ Example response from the API reference, abridged.
   "alerts_paused": false,
   "interval_minutes": 1440,
   "status": "active",
+  "pause_reason": null,
   "last_error": null,
-  "found_on": [],
-  "checking": false
+  "found_on": []
 }
 ```
 
@@ -807,9 +807,9 @@ Example response from the API reference, abridged.
 | `alerts_paused` | boolean | true when the product has an alert set (alert_on_drop or target_price) but no email goes: past the free plan's 5 products with an alert. A plan or a credit pack |
 | `interval_minutes` | integer | Minutes between two checks |
 | `status` | string | Paused products aren't checked |
+| `pause_reason` | string | Who paused it: user (you, resumed with paused: false) or team (our team: only we resume it, write to us; paused: false answers paused_by_team). null while activ |
 | `last_error` | string | Why the last check didn't go through, if it didn't |
 | `found_on` | string[] | Always empty: there is no other marketplace to find it on |
-| `checking` | boolean | A check is due or running; poll until it's false |
 
 ## Stop Tracking a Product
 
@@ -918,6 +918,7 @@ type PlanAndRemainingCredits = {
   plan_name?: string;
   credits?: number;
   renews_at?: string;
+  credits_refill_at?: string;
   products?: number;
   product_limit?: number;
   fastest_interval_minutes?: number;
@@ -949,6 +950,7 @@ Example response from the API reference, abridged.
   "plan_name": "Starter",
   "credits": 29588,
   "renews_at": "2026-12-01T09:12:44.000Z",
+  "credits_refill_at": "2026-12-01T09:12:44.000Z",
   "products": 42,
   "product_limit": 50000,
   "fastest_interval_minutes": 60,
@@ -969,7 +971,8 @@ Example response from the API reference, abridged.
 | `plan` | string | Plan id |
 | `plan_name` | string | Display name of the plan |
 | `credits` | integer | Credits left, packs included |
-| `renews_at` | string | Next renewal of a paid plan |
+| `renews_at` | string | Next renewal of a subscription |
+| `credits_refill_at` | string | When the monthly credits next come back: every 30 days on the free plan, at the renewal of a monthly plan, every month during a yearly one. Null for a free acco |
 | `products` | integer | Tracked products |
 | `product_limit` | integer | Products the plan allows |
 | `fastest_interval_minutes` | integer | Shortest interval_minutes the account can choose now |

@@ -56,4 +56,4 @@ export ZALTRACK_API_KEY="your-api-key"   # https://www.zaltrack.dev/signup
 | Node.js | [`nodejs/delete_product.mjs`](nodejs/delete_product.mjs) |
 | Node.js | [`nodejs/account.mjs`](nodejs/account.mjs) |
 
-Questions? Read the [API reference](https://www.zaltrack.dev/docs).
+Questions? Read the [API reference](https://www.zaltrack.dev/docs?utm_source=github&utm_medium=referral&utm_campaign=zalando-price-tracker-api).
